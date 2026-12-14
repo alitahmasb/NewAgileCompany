@@ -1,0 +1,15 @@
+@baseUrl = http://localhost:5000
+@authorizedProjectId = 1
+
+### Management dashboard for projects visible to the authenticated user
+### Sign in through the app first and use its authenticated cookie jar.
+GET {{baseUrl}}/api/v1/management-dashboard
+Accept: application/json
+
+### Instant report for an authorized project ID
+GET {{baseUrl}}/api/v1/projects/{{authorizedProjectId}}/instant-report
+Accept: application/json
+
+### Unauthenticated request should return 401
+GET {{baseUrl}}/api/v1/management-dashboard
+Accept: application/json

@@ -1,0 +1,14 @@
+# Core FastAPI service
+fastapi>=0.115.0
+uvicorn>=0.32.0
+pydantic>=2.10.0
+
+# Hybrid Persian/Arabic/English PDF Native + OCR Engine (src/ai/ocr/pdf_ocr_hybrid.py v5.4.0)
+PyMuPDF>=1.24.0
+pytesseract>=0.3.13
+Pillow>=10.4.0
+numpy>=1.26.0
+
+# Local-first AI runtime & separate SQLite + sqlite-vec vector store (ADR-011, ADR-012)
+httpx>=0.27.0
+sqlite-vec>=0.1.6

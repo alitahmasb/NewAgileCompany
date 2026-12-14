@@ -1,0 +1,8 @@
+{
+  "name": "Enterprise IT Project Intelligence Copilot",
+  "description": "Enterprise IT Project Intelligence Platform providing each project an independent Digital Brain with Authorization-First RAG, Document & Meeting Intelligence, Action Tracking, Smart Worklist, and Executive Reporting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
