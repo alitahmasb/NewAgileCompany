@@ -1,8 +1,8 @@
 # Development setup and workflows
 
-## Repository baseline
+## Repository baseline (`OBSERVED` 2026-12-14)
 
-The repository currently contains a React/Vite frontend, an Express prototype server, a .NET API skeleton, a Bun preview server, TypeScript/Drizzle PostgreSQL code, and Python prototype services. These are not yet a coherent production implementation. See the 2026-11-24 implementation conformance audit. The target architecture is React + .NET Core + SQL Server + separate vector storage + Python AI services + local Ollama. Read ADR-011 and ADR-012 before changing persistence or AI runtime. Do not use the current PostgreSQL/pgvector prototype as authority for the target design.
+The repository contains the authoritative **React 19 + Vite 8 + TypeScript + Tailwind CSS v4** frontend (`src/`), the authoritative **ASP.NET Core / .NET 8** API (`src/dotnet-api/`) backed by **Microsoft SQL Server**, and the **Python + FastAPI** AI/OCR/vector service (`src/ai/`) backed by local **Ollama** and **SQLite + `sqlite-vec`**. A legacy Express/Drizzle/PostgreSQL/Firebase preview prototype (`server.ts`, `src/db/*`) remains isolated in the repository for AI Studio cloud preview only and is **not** part of the production runtime (see [ADR-017](../architecture/ADR-017-prototype-isolation-and-incremental-evolution.md)). The obsolete Bun health-only stub (`backend/server.ts`) was previously removed. Read the [Central ADR Index](../architecture/ADR-INDEX.md) and [2026-12-14 reconciliation report](../reviews/2026-12-14-project-360-reconciliation-and-roadmap.md) before changing persistence, queues, or AI runtime boundaries.
 
 ## Verified local development profile
 
@@ -17,7 +17,10 @@ Do not hardcode these paths or machine details into production services. Use con
 
 ## Current repository commands
 
-The root package.json defines bun run dev (Express/TypeScript prototype), bun run build (Vite frontend), and bun run lint/check (tsc --noEmit). These scripts do not prove that the .NET API or Python services build or that integration/security behavior is correct. There is no complete automated test suite or single authoritative production run command. The Bun preview under backend/server.ts is a health-only server.
+- Frontend / TS (root `package.json`): `npm run dev` (legacy Express/Vite preview), `npm run build` (`vite build`), `npm run lint` / `npm run check` (`tsc --noEmit`), and `npm run test` (`tsx --test tests/policy.test.ts tests/apiErrors.test.ts`).
+- Authoritative `.NET 8` API (requires .NET 8 SDK + SQL Server): `dotnet build src/dotnet-api/ProjectIntelligence.Api.csproj` and `dotnet test tests/dotnet-api.Tests/ProjectIntelligence.Api.Tests.csproj`.
+- Private Python AI/OCR/Vector service: `python -m unittest tests/test_conformance.py -v` and `uvicorn app:app --app-dir src/ai --env-file .env --host 127.0.0.1 --port 8001`.
+- Passing TS unit tests in a cloud container does not prove `.NET`, SQL Server, `sqlite-vec`, Ollama, or Tesseract integration; report environment limitations explicitly.
 
 ## Python toolchain
 

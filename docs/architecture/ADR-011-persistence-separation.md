@@ -1,10 +1,10 @@
 # ADR-011: Separate SQL Server System of Record from Vector Persistence
 
-- **Status:** Accepted direction; implementation pending
-- **Date:** 2026-11-24
+- **Status:** Accepted (`APPROVED`; SQL Server auth/actions/reporting & Python `sqlite-vec` adapter implemented; Migration 003 sync & live integration tests pending)
+- **Date:** 2026-11-24 (updated 2026-12-14)
 - **Decision owner:** Project owner
 - **Supersedes:** Any prototype implementation that colocates relational business data and embeddings in PostgreSQL/pgvector
-- **Related:** ADR-001, ADR-005, ADR-009, ADR-010
+- **Related:** ADR-001, ADR-005, ADR-009, ADR-010, [ADR-013](ADR-013-document-storage-and-intake-queue.md), [ADR-016](ADR-016-chunk-text-persistence-boundary.md), [ADR-017](ADR-017-prototype-isolation-and-incremental-evolution.md)
 
 ## Context
 

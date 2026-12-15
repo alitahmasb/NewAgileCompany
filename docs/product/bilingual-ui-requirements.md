@@ -34,6 +34,8 @@
 - Navigation, forms, modals, tables, graph views and responsive breakpoints are visually checked in both directions.
 - Automated tests verify locale switching and root attributes; visual regression tests cover mixed-script strings and directional layouts.
 
-## Current gap
+## Current implementation status (`OBSERVED` 2026-12-14)
 
-The current `index.html` declares `lang="en"`; `src/App.tsx` contains hardcoded English strings; and `src/index.css` has no RTL-aware layout system. The current UI is not bilingual.
+- `index.html` declares `<html lang="fa" dir="rtl">` and loads `Vazirmatn` alongside Latin fonts.
+- `src/i18n/LocaleContext.tsx` provides centralized `fa`/`en` catalogs and runtime `lang`/`dir` toggling; `src/index.css` includes `html[lang="fa"]` font rules and `.bidi-ltr` isolation.
+- **Remaining gaps:** automated RTL/LTR visual regression tests are not yet present; `src/components/AdminFoldersView.tsx` currently fails `tsc --noEmit` on lines 492/494; new Phase 2+ screens (Folder Mapping, Document Intake/Status, Hybrid Reports, Contracts) must continue using `LocaleContext` resources and CSS logical properties.

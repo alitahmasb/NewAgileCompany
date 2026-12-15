@@ -1,6 +1,6 @@
 # Test strategy
 
-The repository currently has no application code or test tooling. Choose runner/frameworks only after the implementation stack is approved. Every test must use isolated fixtures and fake credentials/principals; never depend on production tenants or expose real content.
+**Observed baseline (2026-12-14):** The repository now contains automated unit/conformance test suites across three stacks—`.NET 8` xUnit tests (`tests/dotnet-api.Tests/`), TypeScript policy & API-error tests (`tests/policy.test.ts`, `tests/apiErrors.test.ts`), and Python conformance/vector-store tests (`tests/test_conformance.py`, `tests/benchmark_vector_store.py`). Live SQL Server, `BackgroundService` queue recovery, Ollama, `sqlite-vec` native extension, Tesseract OCR, and end-to-end tests remain required exit gates on the target Windows environment/CI. Every test must use isolated fixtures and fake credentials/principals; never depend on production tenants or expose real content.
 
 ## Test layers
 

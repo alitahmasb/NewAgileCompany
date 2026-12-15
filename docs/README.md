@@ -11,6 +11,7 @@ This documentation set translates the Enterprise IT Project Intelligence Copilot
 - [Development setup and agent handoff workflow](development/setup-and-workflows.md)
 - [2026-11-24 implementation conformance audit](reviews/2026-11-24-implementation-conformance-audit.md)
 - [2026-12-04 Project 360 main-branch conformance review](reviews/2026-12-04-project-360-main-conformance-review.md)
+- [2026-12-14 Project 360 reconciliation, Requirement-to-Code matrix, and phased plan](reviews/2026-12-14-project-360-reconciliation-and-roadmap.md)
 
 ## Product
 
@@ -20,11 +21,17 @@ This documentation set translates the Enterprise IT Project Intelligence Copilot
 
 ## Architecture
 
+- [Central ADR Index (ADR-001 through ADR-017)](architecture/ADR-INDEX.md)
 - [Solution architecture, integrations and module boundaries](architecture/solution-architecture.md)
 - [Data model and relationships](architecture/data-model.md)
 - [API contract outline](architecture/api-contract.md)
 - [ADR-011: SQL Server and separate vector persistence](architecture/ADR-011-persistence-separation.md)
 - [ADR-012: Local-first AI runtime and Python boundary](architecture/ADR-012-local-ai-runtime.md)
+- [ADR-013: Document storage, async intake (202), and durable FIFO queue](architecture/ADR-013-document-storage-and-intake-queue.md)
+- [ADR-014: Isolated report queue and hybrid report model (Option B)](architecture/ADR-014-report-processing-isolation-and-hybrid-model.md)
+- [ADR-015: User/project folder mapping and demo agent boundary](architecture/ADR-015-folder-mapping-and-demo-agent-boundary.md)
+- [ADR-016: Chunk text persistence boundary (SQLite vs SQL Server)](architecture/ADR-016-chunk-text-persistence-boundary.md)
+- [ADR-017: Incremental evolution on existing repository and prototype isolation](architecture/ADR-017-prototype-isolation-and-incremental-evolution.md)
 
 ## Implementation and operations
 

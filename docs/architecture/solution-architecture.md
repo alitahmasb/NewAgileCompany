@@ -97,27 +97,34 @@ Proposed events: `ProjectCreated`, `ProjectMemberAssigned`, `ActionCreated`, `Ac
 
 ## Persistence ownership
 
-SQL Server owns business entities, identities, memberships, ACL metadata, document/version records, source-file hashes, processing jobs, approvals, reports, worklists and audit records. The separate vector store owns derived chunk/vector records and minimal retrieval metadata. Every vector record references stable SQL Server project/document/version/chunk identifiers.
+SQL Server owns business entities, identities, memberships, ACL metadata, folder mappings, document/version/chunk structured metadata, source-file hashes, durable document/report processing queues, approvals, reports, worklists and audit records. The Windows Local File System owns immutable uploaded document binaries (`ADR-013`). The separate SQLite/`sqlite-vec` vector store owns derived full chunk text (`content`), vector embeddings, and minimal retrieval metadata (`ADR-011`, `ADR-016`). Every vector record references stable SQL Server project/document/version/chunk identifiers.
 
-The existing local_pdf_rag.py stores vectors as BLOBs and computes cosine similarity in Python; it is not yet a sqlite-vec implementation. Cross-store writes require idempotent indexing jobs, explicit index states, retries, reconciliation and revocation/deletion propagation.
+Cross-store writes require idempotent indexing jobs, explicit index states, retries, reconciliation and revocation/deletion propagation.
 
 ## ADR summary
 
-| ADR | Decision in SPS | Current interpretation |
+See the [Central ADR Index](ADR-INDEX.md) for the authoritative registry, status tracking, and cross-reference mapping. Existing ADR IDs (`ADR-001`–`ADR-012`) are preserved; new decisions continue sequentially from `ADR-013`.
+
+| ADR | Decision | Current interpretation |
 | --- | --- | --- |
 | ADR-001 | SQL Server primary database | Relational system of record. |
-| ADR-002 | .NET Core backend | API gateway and backend services. |
-| ADR-003 | React frontend | Web client. |
-| ADR-004 | Python AI Services | AI processing boundary. |
-| ADR-005 | Embedding-based RAG | Embeddings support indexing/retrieval; vector persistence is separate by ADR-011. |
-| ADR-006 | Outlook Integration | Outlook is the email source. |
-| ADR-007 | Background AI | Background analysis capability. |
-| ADR-008 | Knowledge Graph | Project Knowledge Graph capability; storage/technology open. |
+| ADR-002 | .NET Core / .NET 8 backend | Authoritative API gateway, backend services, and BackgroundServices. |
+| ADR-003 | React frontend | React 19 + Vite 8 + TypeScript + Tailwind CSS v4 Persian-first bilingual client. |
+| ADR-004 | Python AI Services | Private FastAPI AI/OCR processing boundary. |
+| ADR-005 | Embedding-based RAG | Local embeddings (`qwen3-embedding:0.6b`, 1024d) with separate vector persistence (`ADR-011`). |
+| ADR-006 | Outlook Integration | Outlook is the target email source (integration gates open). |
+| ADR-007 | Background AI | Durable SQL Server queues and `.NET BackgroundService` workers (`ADR-013`, `ADR-014`). |
+| ADR-008 | Knowledge Graph | Project Knowledge Graph capability; deferred from Phase A until comparative evaluation (`OPEN-008`). |
 | ADR-009 | RBAC + ABAC | Authorization policy combines roles and attributes; vocabulary and precedence require confirmation. |
-| ADR-010 | Hash-based deduplication | SHA-256 duplicate detection over original file bytes. |
-| ADR-011 | Separate relational/vector persistence | SQL Server + separate vector store; local PoC SQLite + sqlite-vec. |
-| ADR-012 | Local-first AI runtime | Ollama local default; Python service boundary; replaceable providers. |
+| ADR-010 | Hash-based deduplication | Server-side SHA-256 duplicate detection over original file bytes (`ADR-013`). |
+| ADR-011 | Separate relational/vector persistence | SQL Server + separate vector store; local PoC SQLite + `sqlite-vec`. |
+| ADR-012 | Local-first AI runtime | Ollama local default (`qwen3.5:4b`, `qwen3-embedding:0.6b` 1024d); private FastAPI HTTP boundary with `X-Internal-Service-Token`. |
+| ADR-013 | Local document storage, async `202` intake, FIFO queue | Windows Local FS (no MinIO/S3), server-side SHA-256/size, SQL durable queue, single-worker FIFO `BackgroundService`, no Message Broker. |
+| ADR-014 | Isolated report queue & hybrid reporting (Option B) | Independent SQL report queue/`BackgroundService`; strict separation between verified SQL facts and AI analysis. |
+| ADR-015 | Multi-user/project folder mapping & demo agent boundary | User+project scoped mappings; API-only Agent; no dedicated Agent token/cert in 5-PC demo network. |
+| ADR-016 | Chunk text persistence boundary | Full chunk text + embeddings live in SQLite/`sqlite-vec`; SQL Server owns metadata, lifecycle, and ACLs. |
+| ADR-017 | Incremental evolution & prototype isolation | Continue on existing repo; keep legacy `server.ts`/PostgreSQL/Firebase/Gemini prototype isolated and do not remove without PO approval. |
 
 ## Open decisions and risks
 
-The SPS does not decide identity provider, organization/department authority, user provisioning, authorization-policy precedence, storage of binary files, vector DB or graph implementation, queue/scheduler, LLM/embedding model, Outlook consent and token architecture, Jira scope, file limits, retention/deletion policy, audit retention, recovery targets, production topology, report formulas, or operational ownership. These are decision gates, not defaults to silently fill in.
+See [the 2026-12-14 reconciliation report](../reviews/2026-12-14-project-360-reconciliation-and-roadmap.md#6-خلاصه-موارد-unknown--تصمیمهای-باز-و-ریسکها) for the live status of `OPEN-001` through `OPEN-024`. Remaining decision gates include Migration 003 DDL reconciliation, retry/backoff/poison-job thresholds, file policy limits, classification semantics, report output formats/triggers, contract scope/department authority, Desktop Agent runtime details, identity/role matrix refinements, retention/backup targets, and production deployment topology.
